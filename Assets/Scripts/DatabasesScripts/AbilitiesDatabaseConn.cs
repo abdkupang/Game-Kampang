@@ -7,7 +7,6 @@ namespace DatabasesScripts
 {
     public class AbilitiesDatabaseConn
     {
-        
         private string dbPath;
         private SqliteConnection conn;
         private int abilityId;
@@ -16,7 +15,11 @@ namespace DatabasesScripts
         public AbilitiesDatabaseConn(string abilityName)
         {
             this.abilityName = abilityName;
-            dbPath = "URI=file:" + Application.dataPath + "/Database.db";
+            
+            // ✅ FIXED: Use centralized path resolver
+            dbPath = DatabasePathResolver.GetConnectionString();
+            Debug.Log($"[AbilitiesDB] Connecting to: {dbPath}");
+            
             conn = new SqliteConnection(dbPath);
             
             conn.Open();
@@ -34,8 +37,15 @@ namespace DatabasesScripts
             );
 
             SqliteDataReader result = cmd.ExecuteReader();
-            result.Read();
+            
+            if (!result.Read())
+            {
+                conn.Close();
+                throw new System.Exception($"Ability '{abilityName}' not found in database");
+            }
+            
             abilityId = result.GetInt32(0);
+            Debug.Log($"[AbilitiesDB] Loaded ability '{abilityName}' with ID: {abilityId}");
             
             conn.Close();
         }

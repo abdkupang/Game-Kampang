@@ -15,8 +15,10 @@ namespace DatabasesScripts
 
         public EnemyDatabaseConn(string enemyName)
         {
-            // databasePath - the path to the .db file in Databases folder
-            dbPath = "URI=file:" + Application.dataPath + "/Database.db";
+            // ✅ FIXED: Use centralized path resolver
+            dbPath = DatabasePathResolver.GetConnectionString();
+            Debug.Log($"[EnemyDB] Connecting to: {dbPath}");
+            
             conn = new SqliteConnection(dbPath);
             
             conn.Open();
@@ -34,8 +36,16 @@ namespace DatabasesScripts
             );
 
             SqliteDataReader result = cmd.ExecuteReader();
-            result.Read();
+            
+            if (!result.Read())
+            {
+                conn.Close();
+                throw new Exception($"Enemy character '{enemyName}' not found in database");
+            }
+            
             enemyCharacterId = result.GetInt32(0);
+            Debug.Log($"[EnemyDB] Loaded enemy '{enemyName}' with ID: {enemyCharacterId}");
+            
             conn.Close();
         }
 

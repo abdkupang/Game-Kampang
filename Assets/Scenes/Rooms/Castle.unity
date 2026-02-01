@@ -49906,7 +49906,7 @@ PrefabInstance:
         type: 3}
       propertyPath: walkSFX
       value: 
-      objectReference: {fileID: 8300000, guid: cc8f52dd8d1e9004ca371b803e9f884d, type: 3}
+      objectReference: {fileID: 8300000, guid: 47296e13bc86a2048b16e0aed625f828, type: 3}
     - target: {fileID: 6338654608605009755, guid: 87e60463d17b50a4a85953efb19a0a7c,
         type: 3}
       propertyPath: fireAttackSFX
